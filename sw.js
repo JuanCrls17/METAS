@@ -1,5 +1,5 @@
-const cacheName="norte-shell-0d448872513aed61"
-const files=["./","./assets/index-BiRCwvvw.js","./assets/index-ligqcgVm.css","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./andes.webp","./icon-180.png","./icon-192.png","./icon-512.png","./metas.svg","./metas.webmanifest"]
+const cacheName="norte-shell-073572f230f9e305"
+const files=["./","./assets/index-CM67A6UY.css","./assets/index-bKGYZLw3.js","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./andes.webp","./icon-180.png","./icon-192.png","./icon-512.png","./metas.svg","./metas.webmanifest"]
 const urls = files.map((f) => new URL(f, self.registration.scope).href)
 const scopeKey = 'norte-shell-' + encodeURIComponent(self.registration.scope) + '-'
 const current = scopeKey + cacheName

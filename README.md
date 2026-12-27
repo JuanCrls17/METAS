@@ -2,8 +2,8 @@
 
 [Abre METAS](https://juancrls17.github.io/METAS/) para organizar objetivos, proyectos, tareas, trabajos de investigación y movimientos en soles.
 
-Los registros se guardan en el navegador de este dispositivo. La aplicación empieza vacía. Los cambios no se sincronizan entre equipos. Usa **Perfil y datos → Copias de seguridad** para descargar o restaurar una copia JSON. Mantén esos archivos fuera de GitHub.
+El panel requiere una cuenta autorizada. La aplicación web guarda los cambios en el espacio privado de la cuenta. Para pasar de la computadora al teléfono, abre la misma dirección e inicia sesión. Se requiere conexión a Internet.
 
-Puedes añadir la web a la pantalla de inicio de tu teléfono. Después de la primera carga completa podrás usarla sin conexión. Si se eliminan los datos del sitio, necesitarás tu copia para recuperar los registros.
+Los datos, contraseñas y copias de seguridad se mantienen fuera de este repositorio. Usa **Perfil y datos → Cerrar sesión** al terminar en un equipo compartido.
 
 Este repositorio contiene la edición estática compilada para GitHub Pages. Consulta las licencias de sus dependencias en THIRD-PARTY-NOTICES.txt.

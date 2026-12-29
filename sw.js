@@ -1,5 +1,5 @@
-const cacheName="norte-shell-9e792f6aaec893c3"
-const files=["./","./assets/index-C6hT-Vho.css","./assets/index-D77bWc0x.js","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./andes.webp","./icon-180.png","./icon-192.png","./icon-512.png","./metas.svg","./metas.webmanifest"]
+const cacheName="norte-shell-fa855d8e6fdbd425"
+const files=["./","./assets/index-910vLaQW.js","./assets/index-dLrVRVOa.css","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./andes.webp","./icon-180.png","./icon-192.png","./icon-512.png","./metas.svg","./metas.webmanifest"]
 const urls = files.map((f) => new URL(f, self.registration.scope).href)
 const scopeKey = 'norte-shell-' + encodeURIComponent(self.registration.scope) + '-'
 const current = scopeKey + cacheName
@@ -47,27 +47,59 @@ self.addEventListener('fetch', (event) => {
 })
 
 // Lock-screen messages only carry a category. Never display workspace data here.
+const messages = {
+  daily: ['Revisa tus metas y organiza tu agenda de hoy.', 'objetivos'],
+  test: ['Aviso de prueba. Tu dispositivo recibe notificaciones.', 'resumen'],
+  agenda: ['Tienes un compromiso en tu agenda. Abre METAS para consultarlo.', 'agenda'],
+}
+const dateKinds = [
+  ['milestone', 'hito', 'hitos'],
+  ['work', 'trabajo', 'trabajos'],
+  ['goal', 'meta', 'metas'],
+  ['control', 'control', 'controles'],
+]
+// El texto se arma aquí con cantidades. Cualquier otro contenido recibido se ignora.
+function datesText(days) {
+  return [
+    ['0', 'Hoy'],
+    ['1', 'Mañana'],
+    ['3', 'En 3 días'],
+    ['7', 'En 7 días'],
+  ]
+    .map(([day, label]) => {
+      const parts = dateKinds
+        .map(([kind, one, many]) => [Number(days?.[day]?.[kind]), one, many])
+        .filter(([n]) => Number.isInteger(n) && n > 0)
+        .map(([n, one, many]) => n + ' ' + (n === 1 ? one : many))
+      const last = parts.pop()
+      return last && label + ': ' + (parts.length ? parts.join(', ') + ' y ' : '') + last + '.'
+    })
+    .filter(Boolean)
+    .join(' ')
+}
+function readMessage(text) {
+  if (Object.hasOwn(messages, text)) return messages[text]
+  try {
+    const { kind, days } = JSON.parse(text)
+    const summary = kind === 'dates' && datesText(days)
+    if (summary) return ['Fechas clave. ' + summary, 'fechas']
+  } catch {}
+  return messages.agenda
+}
 self.addEventListener('push', (event) => {
-  const message = event.data?.text()
-  const daily = message === 'daily'
-  const test = message === 'test'
-  const body = daily
-    ? 'Revisa tus metas y organiza tu agenda de hoy.'
-    : test
-      ? 'Aviso de prueba. Tu dispositivo recibe notificaciones.'
-      : 'Tienes un compromiso en tu agenda. Abre METAS para consultarlo.'
+  const [body, page] = readMessage(event.data?.text())
   event.waitUntil(
     self.registration.showNotification('METAS', {
       body,
       icon: new URL('icon-192.png', self.registration.scope).href,
       silent: false,
-      data: { page: daily ? 'objetivos' : test ? 'resumen' : 'agenda' },
+      data: { page },
     })
   )
 })
 self.addEventListener('notificationclick', (event) => {
   const page = event.notification.data?.page
-  const hash = ['agenda', 'objetivos', 'resumen'].includes(page) ? page : 'resumen'
+  const hash = ['agenda', 'fechas', 'objetivos', 'resumen'].includes(page) ? page : 'resumen'
   event.notification.close()
   event.waitUntil(
     (async () => {
